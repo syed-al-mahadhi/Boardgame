@@ -6,7 +6,6 @@ WORKDIR /app
 COPY pom.xml .
 
 # Pre-download dependencies (faster rebuilds)
-RUN apt-get update && apt-get install -y curl && curl -I https://repo.maven.apache.org/maven2
 RUN mvn -B -q -DskipTests dependency:go-offline
 
 # Copy project source
